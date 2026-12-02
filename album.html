@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#32121d">
+<title>11-08-24 ❤️‍🩹</title>
+<style>
+:root{--wine:#32121d;--wine2:#541d30;--cream:#f5e9df;--muted:#c9aeb3;--gold:#d4b17a}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 0,#653047 0,#241018 48%,#120b10 100%);color:var(--cream);font-family:Georgia,serif;min-height:100vh}
+main{width:min(920px,100%);margin:auto;padding:30px 18px 60px}
+header{text-align:center;margin:12px 0 26px} .eyebrow{letter-spacing:.28em;font:11px Arial,sans-serif;color:var(--muted)}
+h1{font-size:clamp(36px,8vw,64px);font-weight:400;margin:12px 0 6px;letter-spacing:.04em}
+.subtitle{color:var(--muted);font-style:italic}
+.player{background:linear-gradient(145deg,#4b1d2b,#24121a);border:1px solid #875267;border-radius:24px;padding:22px;box-shadow:0 24px 70px #0008}
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+@media(max-width:650px){.deck{grid-template-columns:1fr}.record-wrap{order:-1}}
+.record-wrap{display:grid;place-items:center;padding:12px}
+.record{width:min(min(72vw,330px),100%);aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,#111 0 2px,#242124 3px 4px,#0c0c0e 5px 7px);box-shadow:0 14px 28px #0009}
+.record:before{content:"";position:absolute;inset:12%;border-radius:50%;background:repeating-radial-gradient(circle,#171719 0 2px,#29282b 3px 4px);border:1px solid #39363a}
+.label-disc{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,#b34b60,#6b1c32 70%,#38101e);display:grid;place-items:center;text-align:center;padding:8px;border:3px solid #d2a2a6;color:#fff1e9;font:10px Arial,sans-serif;letter-spacing:.08em}
+.spindle{position:absolute;width:9px;height:9px;border-radius:50%;background:#d9c7bd;top:calc(50% - 4px);left:calc(50% - 4px)}
+.record.playing{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.now{font:11px Arial,sans-serif;letter-spacing:.2em;color:var(--muted)}
+#nowTitle{font-size:27px;font-weight:400;margin:9px 0 4px}#nowArtist{color:var(--muted);margin:0 0 14px}
+#nowNote{color:#e8cbd0;font-style:italic;font-size:15px;line-height:1.5;margin:0 0 16px;white-space:pre-wrap}#nowNote:empty{display:none}
+#listen{margin:12px 0}#listen iframe{width:100%;height:152px;border:0;border-radius:12px}
+.controls{display:flex;align-items:center;gap:12px;margin:14px 0}
+button,.btn{border:1px solid #a46b7b;background:#6b263d;color:#fff4ed;padding:11px 15px;border-radius:999px;cursor:pointer;font:13px Arial,sans-serif;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#85334d}
+.tracklist{margin-top:28px}.tracklist h2{font-size:22px;font-weight:400;margin:0 0 14px}
+.track{border-top:1px solid #ffffff25;padding:16px 4px;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center}
+.track.active{background:#ffffff0b}.num{color:var(--gold);font:13px Arial,sans-serif}.song{font-size:18px}.artist{color:var(--muted);font:12px Arial,sans-serif;margin-top:4px}
+.note{grid-column:2/4;color:#e8cbd0;font-style:italic;font-size:14px;line-height:1.45;margin-top:-2px;white-space:pre-wrap}
+.note:empty{display:none}
+footer{text-align:center;color:#a88a92;font:11px Arial,sans-serif;margin-top:26px;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">UNA COLECCIÓN DE CANCIONES Y SENTIMIENTOS</div>
+ <h1>11-08-24 ❤️‍🩹</h1>
+ <div class="subtitle">Un álbum hecho para vos.</div>
+</header>
+<section class="player" id="player">
+ <div class="deck">
+  <div>
+   <div class="now">REPRODUCIENDO AHORA</div>
+   <h2 id="nowTitle">Elegí una canción</h2><p id="nowArtist">11-08-24 ❤️‍🩹</p>
+   <p id="nowNote"></p>
+   <div id="listen"></div>
+   <div class="controls">
+    <button id="prev" aria-label="Anterior">|◀</button>
+    <button id="next" aria-label="Siguiente">▶|</button>
+   </div>
+  </div>
+  <div class="record-wrap"><div class="record" id="record"><div class="label-disc">11-08-24<br>❤️‍🩹</div><div class="spindle"></div></div></div>
+ </div>
+</section>
+<section class="tracklist">
+ <h2>Las canciones</h2><div id="tracks"></div>
+</section>
+<footer>HECHO CON AMOR · 11-08-24 ❤️‍🩹</footer>
+</main>
+<script>
+/* ============================================================
+   AQUÍ EDITÁS TODO. Para cada canción:
+   - note: tu notita de amor, entre comillas. Ejemplo: note:"Esta me recuerda a vos."
+   - link: el enlace de la canción en Spotify (opcional), entre comillas.
+     En Spotify: canción → ⋯ → Compartir → Copiar enlace de la canción.
+   Si no ponés link, la canción se muestra igual, sin reproductor.
+   Para agregar otra canción, copiá una línea completa (con su coma).
+   ============================================================ */
+const SONGS=[
+ {title:"Loco (Tu forma de ser)",artist:"Los Auténticos Decadentes",note:"",link:""},
+ {title:"Buscarte Lejos",artist:"Duki",note:"",link:""},
+ {title:"Mi Amor",artist:"María Becerra",note:"",link:""},
+ {title:"Esto es Amor",artist:"Mon Laferte",note:"",link:""}
+];
+
+const $=id=>document.getElementById(id);
+let current=-1;
+
+function safeUrl(u){try{const x=new URL(u);return(x.protocol==="https:")?x.href:null}catch(e){return null}}
+function spotifyEmbed(u){const m=(u||"").match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]+)/);return m?"https://open.spotify.com/embed/track/"+m[1]:null}
+
+function render(){
+ const box=$("tracks");box.innerHTML="";
+ SONGS.forEach((s,i)=>{
+  const row=document.createElement("div");row.className="track"+(i===current?" active":"");
+  row.innerHTML='<div class="num">'+String(i+1).padStart(2,"0")+'</div><div><div class="song"></div><div class="artist"></div></div><button aria-label="Elegir canción">'+(i===current?"●":"▶")+'</button><div class="note"></div>';
+  row.querySelector(".song").textContent=s.title;
+  row.querySelector(".artist").textContent=s.artist;
+  row.querySelector(".note").textContent=s.note?"“"+s.note+"”":"";
+  row.querySelector("button").onclick=()=>selectSong(i);
+  box.append(row);
+ });
+}
+
+function selectSong(i){
+ current=i;const s=SONGS[i];
+ $("nowTitle").textContent=s.title;
+ $("nowArtist").textContent=s.artist;
+ $("nowNote").textContent=s.note?"“"+s.note+"”":"";
+ const listen=$("listen");listen.innerHTML="";
+ const url=s.link?safeUrl(s.link):null;
+ if(url){
+  const embed=spotifyEmbed(url);
+  if(embed){
+   const f=document.createElement("iframe");f.src=embed;f.loading="lazy";f.title=s.title;
+   f.allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+   listen.append(f);
+  }else{
+   const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.className="btn";a.textContent="Escuchar canción";
+   listen.append(a);
+  }
+ }
+ $("record").classList.add("playing");
+ render();
+ $("player").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("prev").onclick=()=>selectSong(current<=0?0:current-1);
+$("next").onclick=()=>selectSong((current+1)%SONGS.length);
+render();
+</script>
+</body>
+</html>
